@@ -1,537 +1,118 @@
+
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Offcampus Hostel Booking</title>
-    <style type="text/css">
-        /* Global Styles - Dark Blue Theme */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0a192f; /* Dark Blue */
-            color: #e6f1ff;
-            line-height: 1.6;
-        }
-
-        /* Layout Container */
-        .container {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* ========= SIDEBAR MENU ========= */
-        .sidebar {
-            width: 280px;
-            background-color: #020c1a;
-            padding: 2rem 1rem;
-            box-shadow: 4px 0 20px rgba(0,0,0,0.3);
-            position: fixed;
-            height: 100vh;
-            overflow-y: auto;
-            border-right: 1px solid #173a5e;
-        }
-
-        .sidebar h2 {
-            color: #64ffda;
-            margin-bottom: 2rem;
-            text-align: center;
-            font-size: 1.6rem;
-            border-bottom: 2px solid #64ffda;
-            display: inline-block;
-            width: 100%;
-            padding-bottom: 0.5rem;
-        }
-
-        .sidebar-menu {
-            list-style: none;
-            margin-top: 1rem;
-        }
-
-        .sidebar-menu li {
-            margin: 1.2rem 0;
-        }
-
-        .sidebar-menu button {
-            width: 100%;
-            background: none;
-            border: none;
-            color: #ccd6f6;
-            font-size: 1.1rem;
-            padding: 12px 16px;
-            text-align: left;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            font-weight: 500;
-        }
-
-        .sidebar-menu button:hover {
-            background-color: #112240;
-            color: #64ffda;
-            transform: translateX(5px);
-        }
-
-        /* Main Content Area */
-        .main-content {
-            margin-left: 280px;
-            padding: 2rem;
-            flex: 1;
-        }
-
-        .card {
-            background-color: #112240;
-            border-radius: 16px;
-            padding: 1.8rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-            border: 1px solid #233554;
-        }
-
-        .card h3 {
-            color: #64ffda;
-            margin-bottom: 1.2rem;
-            font-size: 1.6rem;
-        }
-
-        /* Form Styles */
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.4rem;
-            font-weight: 600;
-            color: #a8b2d1;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #233554;
-            background-color: #0a192f;
-            color: #e6f1ff;
-            font-size: 1rem;
-        }
-
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #64ffda;
-            box-shadow: 0 0 5px rgba(100,255,218,0.3);
-        }
-
-        button.btn-primary {
-            background-color: #64ffda;
-            color: #020c1a;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 1rem;
-        }
-
-        button.btn-primary:hover {
-            background-color: #4cd6b5;
-            transform: scale(1.02);
-        }
-
-        .error-msg {
-            color: #ff6b6b;
-            font-size: 0.85rem;
-            margin-top: 5px;
-        }
-
-        .success-msg {
-            color: #64ffda;
-            background: #0a2f1f;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-        }
-
-        /* Room Grid */
-        .rooms-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.8rem;
-            margin-top: 1rem;
-        }
-
-        .room-card {
-            background: #0a192f;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid #233554;
-            transition: transform 0.2s;
-        }
-
-        .room-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-        }
-
-        .room-img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            background-color: #1f2a48;
-        }
-
-        .room-info {
-            padding: 1rem;
-        }
-
-        .room-price {
-            color: #64ffda;
-            font-size: 1.3rem;
-            font-weight: bold;
-        }
-
-        .room-number {
-            color: #ccd6f6;
-            font-size: 1.1rem;
-        }
-
-        hr {
-            border-color: #233554;
-            margin: 1rem 0;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-            }
-            .main-content {
-                margin-left: 0;
-            }
-            .container {
-                flex-direction: column;
-            }
-        }
-    </style>
+    <link rel="stylesheet" type="text/css" href="style.css" />
 </head>
 <body>
 <div class="container">
     <!-- Sidebar Menu -->
     <div class="sidebar">
-        <h2>🏠 Offcampus Hostel</h2>
+        <h2>Offcampus Hostel</h2>
         <ul class="sidebar-menu">
-            <li><button id="loginBtn">🔐 Login</button></li>
-            <li><button id="createAccountBtn">📝 Create Account</button></li>
-            <li><button id="viewRoomsBtn">🛏️ View Open Rooms</button></li>
-            <li><button id="submitRoomBtn">📤 Submit Room</button></li>
+            <li><button id="loginBtn" class="menu-btn active">Login</button></li>
+            <li><button id="createAccountBtn" class="menu-btn">Create Account</button></li>
+            <li><button id="viewRoomsBtn" class="menu-btn">View Open Rooms</button></li>
+            <li><button id="submitRoomBtn" class="menu-btn">Submit Room</button></li>
         </ul>
     </div>
 
-    <!-- Dynamic Main Content -->
-    <div class="main-content" id="mainContent">
-        <!-- Default Login Panel -->
-        <div id="loginPanel" class="card">
-            <h3>🔑 Login to Your Account</h3>
-            <form id="loginForm">
-                <div class="form-group">
-                    <label>Username:</label>
-                    <input type="text" id="loginUsername" placeholder="Enter username" required />
-                    <div id="loginUsernameError" class="error-msg"></div>
-                </div>
-                <div class="form-group">
-                    <label>Password:</label>
-                    <input type="password" id="loginPassword" placeholder="Enter password" required />
-                    <div id="loginPasswordError" class="error-msg"></div>
-                </div>
-                <button type="submit" class="btn-primary">Login</button>
-                <div id="loginMessage" class="success-msg" style="margin-top:1rem;"></div>
-            </form>
-        </div>
-
-        <div id="createAccountPanel" class="card hidden">
-            <h3>✍️ Create New Account</h3>
-            <form id="signupForm">
-                <div class="form-group">
-                    <label>Username (min 3 chars):</label>
-                    <input type="text" id="signupUsername" />
-                    <div id="signupUsernameError" class="error-msg"></div>
-                </div>
-                <div class="form-group">
-                    <label>Password (min 6 chars):</label>
-                    <input type="password" id="signupPassword" />
-                    <div id="signupPasswordError" class="error-msg"></div>
-                </div>
-                <div class="form-group">
-                    <label>Confirm Password:</label>
-                    <input type="password" id="signupConfirm" />
-                    <div id="signupConfirmError" class="error-msg"></div>
-                </div>
-                <button type="submit" class="btn-primary">Register</button>
-                <div id="signupMessage" class="success-msg" style="margin-top:1rem;"></div>
-            </form>
-        </div>
-
-        <div id="viewRoomsPanel" class="card hidden">
-            <h3>🛌 Available Rooms for Booking</h3>
-            <div id="roomsContainer" class="rooms-grid">
-                <!-- Rooms will be loaded dynamically -->
-                <p>Loading available rooms...</p>
+    <!-- Dynamic Main Content - Each Tab is its own panel -->
+    <div class="main-content">
+        <!-- Tab 1: Login Panel -->
+        <div id="loginPanel" class="tab-panel active">
+            <div class="card">
+                <h3>Login to Your Account</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Username:</label>
+                        <input type="text" id="loginUsername" placeholder="Enter username" required />
+                        <div id="loginUsernameError" class="error-msg"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password:</label>
+                        <input type="password" id="loginPassword" placeholder="Enter password" required />
+                        <div id="loginPasswordError" class="error-msg"></div>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <div id="loginMessage" class="message-area"></div>
+                </form>
             </div>
         </div>
 
-        <div id="submitRoomPanel" class="card hidden">
-            <h3>📋 Submit a New Room Listing</h3>
-            <form id="submitRoomForm">
-                <div class="form-group">
-                    <label>Room Number:</label>
-                    <input type="text" id="roomNumber" placeholder="e.g., A-101" />
-                    <div id="roomNumberError" class="error-msg"></div>
+        <!-- Tab 2: Create Account Panel -->
+        <div id="createAccountPanel" class="tab-panel">
+            <div class="card">
+                <h3>Create New Account</h3>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label>Username (min 3 chars):</label>
+                        <input type="text" id="signupUsername" />
+                        <div id="signupUsernameError" class="error-msg"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password (min 6 chars):</label>
+                        <input type="password" id="signupPassword" />
+                        <div id="signupPasswordError" class="error-msg"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password:</label>
+                        <input type="password" id="signupConfirm" />
+                        <div id="signupConfirmError" class="error-msg"></div>
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                    <div id="signupMessage" class="message-area"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tab 3: View Open Rooms Panel -->
+        <div id="viewRoomsPanel" class="tab-panel">
+            <div class="card">
+                <h3>Available Rooms for Booking</h3>
+                <div id="roomsContainer" class="rooms-grid">
+                    <p>Loading available rooms...</p>
                 </div>
-                <div class="form-group">
-                    <label>Price (per month):</label>
-                    <input type="number" id="roomPrice" placeholder="e.g., 5000" />
-                    <div id="roomPriceError" class="error-msg"></div>
-                </div>
-                <div class="form-group">
-                    <label>Room Image URL:</label>
-                    <input type="text" id="roomImage" placeholder="https://example.com/room.jpg" />
-                    <div id="roomImageError" class="error-msg"></div>
-                </div>
-                <div class="form-group">
-                    <label>Your Username (owner):</label>
-                    <input type="text" id="ownerUsername" placeholder="Registered username" />
-                    <div id="ownerError" class="error-msg"></div>
-                </div>
-                <button type="submit" class="btn-primary">Submit Room</button>
-                <div id="submitMessage" class="success-msg" style="margin-top:1rem;"></div>
-            </form>
+            </div>
+        </div>
+
+        <!-- Tab 4: Submit Room Panel -->
+        <div id="submitRoomPanel" class="tab-panel">
+            <div class="card">
+                <h3>Submit a New Room Listing</h3>
+                <form id="submitRoomForm">
+                    <div class="form-group">
+                        <label>Room Number:</label>
+                        <input type="text" id="roomNumber" placeholder="e.g., A-101" />
+                        <div id="roomNumberError" class="error-msg"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (per month):</label>
+                        <input type="number" id="roomPrice" placeholder="e.g., 5000" />
+                        <div id="roomPriceError" class="error-msg"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Room Image URL:</label>
+                        <input type="text" id="roomImage" placeholder="https://example.com/room.jpg" />
+                        <div id="roomImageError" class="error-msg"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Username (owner):</label>
+                        <input type="text" id="ownerUsername" placeholder="Registered username" />
+                        <div id="ownerError" class="error-msg"></div>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Room</button>
+                    <div id="submitMessage" class="message-area"></div>
+                </form>
+            </div>
         </div>
     </div>
 </div>
 
-<script type="text/javascript">
-    // ---- CSRF Protection: Generate and store token ----
-    let csrfToken = '';
-
-    function generateCSRFToken() {
-        csrfToken = Math.random().toString(36).substring(2, 18) + Date.now().toString(36);
-        sessionStorage.setItem('csrf_token', csrfToken);
-        return csrfToken;
-    }
-
-    function getCSRFToken() {
-        let token = sessionStorage.getItem('csrf_token');
-        if (!token) token = generateCSRFToken();
-        return token;
-    }
-
-    // Helper for fetch with CSRF + XSS sanitization (output encoding)
-    function sanitizeInput(str) {
-        if (!str) return '';
-        return str.replace(/[&<>]/g, function(m) {
-            if (m === '&') return '&amp;';
-            if (m === '<') return '&lt;';
-            if (m === '>') return '&gt;';
-            return m;
-        });
-    }
-
-    // Display messages with sanitization
-    function showMessage(element, message, isError = false) {
-        if (element) {
-            element.innerHTML = sanitizeInput(message);
-            element.style.color = isError ? '#ff6b6b' : '#64ffda';
-            setTimeout(() => {
-                if (element.innerHTML === sanitizeInput(message)) element.innerHTML = '';
-            }, 4000);
-        }
-    }
-
-    // UI Panel Toggle
-    function showPanel(panelId) {
-        document.getElementById('loginPanel').classList.add('hidden');
-        document.getElementById('createAccountPanel').classList.add('hidden');
-        document.getElementById('viewRoomsPanel').classList.add('hidden');
-        document.getElementById('submitRoomPanel').classList.add('hidden');
-        document.getElementById(panelId).classList.remove('hidden');
-    }
-
-    // Input validation functions
-    function validateLogin() {
-        let valid = true;
-        const username = document.getElementById('loginUsername').value.trim();
-        const pwd = document.getElementById('loginPassword').value.trim();
-        if (username === '') {
-            document.getElementById('loginUsernameError').innerText = 'Username required';
-            valid = false;
-        } else document.getElementById('loginUsernameError').innerText = '';
-        if (pwd === '') {
-            document.getElementById('loginPasswordError').innerText = 'Password required';
-            valid = false;
-        } else document.getElementById('loginPasswordError').innerText = '';
-        return valid;
-    }
-
-    function validateSignup() {
-        let valid = true;
-        const uname = document.getElementById('signupUsername').value.trim();
-        const pwd = document.getElementById('signupPassword').value.trim();
-        const confirm = document.getElementById('signupConfirm').value.trim();
-        if (uname.length < 3) {
-            document.getElementById('signupUsernameError').innerText = 'Username must be at least 3 characters';
-            valid = false;
-        } else document.getElementById('signupUsernameError').innerText = '';
-        if (pwd.length < 6) {
-            document.getElementById('signupPasswordError').innerText = 'Password must be at least 6 characters';
-            valid = false;
-        } else document.getElementById('signupPasswordError').innerText = '';
-        if (pwd !== confirm) {
-            document.getElementById('signupConfirmError').innerText = 'Passwords do not match';
-            valid = false;
-        } else document.getElementById('signupConfirmError').innerText = '';
-        return valid;
-    }
-
-    function validateRoomSubmit() {
-        let valid = true;
-        const roomNum = document.getElementById('roomNumber').value.trim();
-        const price = document.getElementById('roomPrice').value.trim();
-        const image = document.getElementById('roomImage').value.trim();
-        const owner = document.getElementById('ownerUsername').value.trim();
-        if (roomNum === '') {
-            document.getElementById('roomNumberError').innerText = 'Room number required';
-            valid = false;
-        } else document.getElementById('roomNumberError').innerText = '';
-        if (price === '' || isNaN(price) || Number(price) <= 0) {
-            document.getElementById('roomPriceError').innerText = 'Valid positive price required';
-            valid = false;
-        } else document.getElementById('roomPriceError').innerText = '';
-        if (image !== '' && !image.match(/^https?:\/\/.+\..+/)) {
-            document.getElementById('roomImageError').innerText = 'Enter valid image URL (optional)';
-            valid = false;
-        } else document.getElementById('roomImageError').innerText = '';
-        if (owner === '') {
-            document.getElementById('ownerError').innerText = 'Your username required';
-            valid = false;
-        } else document.getElementById('ownerError').innerText = '';
-        return valid;
-    }
-
-    // API Calls (Backend Integration)
-    async function apiRequest(endpoint, method, data) {
-        const token = getCSRFToken();
-        const headers = {
-            'Content-Type': 'application/json',
-            'X-CSRF-Token': token
-        };
-        const options = {
-            method: method,
-            headers: headers,
-            credentials: 'same-origin'
-        };
-        if (data) options.body = JSON.stringify(data);
-        try {
-            const response = await fetch(endpoint, options);
-            const result = await response.json();
-            return result;
-        } catch (error) {
-            return { success: false, message: 'Network/Server error: ' + error.message };
-        }
-    }
-
-    // Login handler
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!validateLogin()) return;
-        const username = document.getElementById('loginUsername').value.trim();
-        const password = document.getElementById('loginPassword').value.trim();
-        const msgDiv = document.getElementById('loginMessage');
-        const res = await apiRequest('backend.php', 'POST', { action: 'login', username, password });
-        if (res.success) {
-            showMessage(msgDiv, 'Login successful! Welcome ' + sanitizeInput(username), false);
-            sessionStorage.setItem('loggedUser', username);
-            setTimeout(() => { showPanel('viewRoomsPanel'); loadRooms(); }, 1200);
-        } else {
-            showMessage(msgDiv, res.message || 'Login failed', true);
-        }
-    });
-
-    // Create Account
-    document.getElementById('signupForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!validateSignup()) return;
-        const username = document.getElementById('signupUsername').value.trim();
-        const password = document.getElementById('signupPassword').value.trim();
-        const msgDiv = document.getElementById('signupMessage');
-        const res = await apiRequest('backend.php', 'POST', { action: 'register', username, password });
-        if (res.success) {
-            showMessage(msgDiv, 'Account created! Please login.', false);
-            document.getElementById('signupForm').reset();
-            setTimeout(() => showPanel('loginPanel'), 1500);
-        } else {
-            showMessage(msgDiv, res.message || 'Registration failed', true);
-        }
-    });
-
-    // Load rooms
-    async function loadRooms() {
-        const container = document.getElementById('roomsContainer');
-        container.innerHTML = '<p>Loading rooms...</p>';
-        const res = await apiRequest('backend.php', 'POST', { action: 'getRooms' });
-        if (res.success && res.rooms) {
-            if (res.rooms.length === 0) {
-                container.innerHTML = '<p>No open rooms available at the moment.</p>';
-                return;
-            }
-            let html = '';
-            res.rooms.forEach(room => {
-                let imgUrl = room.image_url && room.image_url !== '' ? room.image_url : 'https://via.placeholder.com/300x180?text=Room+Image';
-                html += `
-                    <div class="room-card">
-                        <img class="room-img" src="${sanitizeInput(imgUrl)}" alt="Room ${sanitizeInput(room.room_number)}" onerror="this.src='https://via.placeholder.com/300x180?text=Image+Not+Found'">
-                        <div class="room-info">
-                            <div class="room-number">🏠 Room: ${sanitizeInput(room.room_number)}</div>
-                            <div class="room-price">💰 ₹${sanitizeInput(room.price)} / month</div>
-                            <small>Posted by: ${sanitizeInput(room.owner_username)}</small>
-                        </div>
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
-        } else {
-            container.innerHTML = '<p>Failed to load rooms: ' + sanitizeInput(res.message || 'error') + '</p>';
-        }
-    }
-
-    // Submit Room
-    document.getElementById('submitRoomForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!validateRoomSubmit()) return;
-        const roomNumber = document.getElementById('roomNumber').value.trim();
-        const price = document.getElementById('roomPrice').value.trim();
-        let image = document.getElementById('roomImage').value.trim();
-        const owner = document.getElementById('ownerUsername').value.trim();
-        const msgDiv = document.getElementById('submitMessage');
-        const res = await apiRequest('backend.php', 'POST', { action: 'submitRoom', room_number: roomNumber, price: price, image_url: image, username: owner });
-        if (res.success) {
-            showMessage(msgDiv, 'Room submitted successfully!', false);
-            document.getElementById('submitRoomForm').reset();
-            setTimeout(() => { showPanel('viewRoomsPanel'); loadRooms(); }, 1000);
-        } else {
-            showMessage(msgDiv, res.message || 'Failed to submit room', true);
-        }
-    });
-
-    // Sidebar listeners
-    document.getElementById('loginBtn').addEventListene
+<script type="text/javascript" src="script.js"></script>
+</body>
+</html>
+                    
